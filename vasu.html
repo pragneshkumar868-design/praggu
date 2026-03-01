@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Varshini ❤️</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        /* Essential Body Setup */
+        
+        body {
+            margin: 0;
+            overflow: hidden;
+            /* Prevent scroll */
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #d4b5f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Ambient Paricles */
+        
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            top: -10vh;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 5px rgba(255, 192, 203, 0.5));
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(0vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(115vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+        /* Main Glass Card */
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            padding: 40px 20px;
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.25);
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 450px;
+            margin-top: -100px;
+            /* shift up to make room for buttons visually */
+        }
+        
+        h1 {
+            color: #fff;
+            font-size: 2.2rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        #nameSpan {
+            color: #ff1493;
+            font-weight: bold;
+            cursor: pointer;
+            text-shadow: 0 0 12px rgba(255, 20, 147, 0.6);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        #nameSpan:hover {
+            transform: scale(1.05);
+        }
+        
+        #dialogue {
+            font-size: 1.2rem;
+            color: #fff;
+            min-height: 40px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            font-weight: 500;
+        }
+        /* Exact Button CSS Rules per prompt */
+        
+        .btn {
+            position: fixed;
+            transition: all 0.3s ease;
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            font-family: inherit;
+            /* Glassmorphism theme styling */
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            color: #ff1493;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+            z-index: 20;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+            color: #e6007e;
+            transform: translateY(-3px) scale(inherit);
+            /* support inherited scale */
+        }
+        /* Initial positions for YES & NO buttons */
+        
+        #yesBtn {
+            top: 60%;
+            left: calc(50% - 100px);
+        }
+        
+        #noBtn {
+            top: 60%;
+            left: calc(50% + 10px);
+        }
+        /* Thought texts (Black, Bold, Below Button) */
+        
+        .thought-text {
+            position: fixed;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            color: #000;
+            font-weight: 900;
+            font-size: 1.05rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            text-shadow: 1px 1px 10px rgba(255, 255, 255, 0.9);
+            z-index: 15;
+            top: calc(60% + 55px);
+        }
+        
+        #yesThought {
+            left: calc(50% - 50px);
+        }
+        
+        #noThought {
+            left: calc(50% + 50px);
+        }
+        
+        .thought-text.show {
+            opacity: 1;
+        }
+        /* Final Stage Classes */
+        
+        .zoom-effect {
+            transition: transform 2s ease-in-out;
+            transform: scale(1.08);
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            .thought-text {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <div class="glass-panel" id="mainCard">
+        <h1 id="mainTitle">Osey chinni <br><span id="nameSpan">biryani kavala</span></h1>
+
+        <!-- Do NOT replace this element -->
+        <p id="dialogue">Heyy, present idham anukuntunna...</p>
+    </div>
+
+    <!-- Standalone Fixed Buttons exactly as requested -->
+    <button id="yesBtn" class="btn">YES 💖</button>
+    <button id="noBtn" class="btn">NO 😢</button>
+
+    <!-- Thought Text containers -->
+    <div id="yesThought" class="thought-text"></div>
+    <div id="noThought" class="thought-text"></div>
+
+    <audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_10793df603.mp3?filename=romantic-piano-122964.mp3" loop></audio>
+
+    <script>
+        // --- 1. Ambience ---
+        const particlesContainer = document.getElementById('particles');
+        const symbols = ['❤️', '✨', '🌸', '🌹'];
+        for (let i = 0; i < 35; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            p.style.left = `${Math.random() * 100}vw`;
+            p.style.fontSize = `${Math.random() * 15 + 15}px`;
+            p.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            p.style.animationDelay = `${Math.random() * 5}s`;
+            particlesContainer.appendChild(p);
+        }
+
+        // --- 2. Title Interaction ---
+        const nameSpan = document.getElementById('nameSpan');
+        // Removed click listener as text will change automatically upon YES
+
+        // ==========================================
+        // STATE LOGIC
+        // ==========================================
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const yesThought = document.getElementById("yesThought");
+        const noThought = document.getElementById("noThought");
+
+        let yesCount = 0;
+        let noCount = 0;
+        let noCompleted = false;
+        let yesUnlocked = false;
+        let lastNoMoveTime = 0; // Prevent rapid firing
+
+        // --- Utility: Update Thought Text ---
+        function showThought(element, text, button) {
+            element.innerText = text;
+            element.classList.remove('show');
+            void element.offsetWidth; // Trigger DOM reflow
+            element.classList.add('show');
+        }
+
+        // --- SAFE MOVEMENT FUNCTION WITHIN BOUNDARIES ---
+        function moveInsideScreen(button, thoughtEl) {
+            const padding = 20;
+
+            const maxX = window.innerWidth - button.offsetWidth - padding;
+            const maxY = window.innerHeight - button.offsetHeight - padding - 40;
+
+            const safeMaxX = Math.max(padding, maxX);
+            const safeMaxY = Math.max(padding, maxY);
+
+            const randomX = padding + Math.random() * (safeMaxX - padding);
+            const randomY = padding + Math.random() * (safeMaxY - padding);
+
+            button.style.left = randomX + "px";
+            button.style.top = randomY + "px";
+
+            if (thoughtEl) {
+                // Update thought text coordinates directly to follow gracefully
+                thoughtEl.style.left = (randomX + button.offsetWidth / 2) + "px";
+                thoughtEl.style.top = (randomY + button.offsetHeight + 10) + "px";
+            }
+        }
+
+        // ==========================================
+        // YES BUTTON FIX (Hover Escape Logic)
+        // ==========================================
+        let lastYesMoveTime = 0;
+        let yesCompleted = false;
+
+        function handleYesInteraction(eventClientX, eventClientY) {
+            if (yesCompleted || yesUnlocked) return;
+            if (Date.now() - lastYesMoveTime < 350) return; // Prevent rapid firing
+
+            const rect = yesBtn.getBoundingClientRect();
+            const distanceX = Math.abs(eventClientX - (rect.left + rect.width / 2));
+            const distanceY = Math.abs(eventClientY - (rect.top + rect.height / 2));
+
+            // Hover detection threshold
+            if (distanceX < 80 && distanceY < 50) {
+                lastYesMoveTime = Date.now();
+                if (yesCount < 4) {
+                    moveInsideScreen(yesBtn, yesThought);
+                    yesCount++;
+
+                    if (yesCount === 1) showThought(yesThought, "Biryani kavala? 🎁", yesBtn);
+                    else if (yesCount === 2) showThought(yesThought, "Nee mokam ki biryani okati 😏", yesBtn);
+                    else if (yesCount === 3) showThought(yesThought, "Ivvanu dobbey 😜", yesBtn);
+                    else if (yesCount === 4) showThought(yesThought, "Dha teesko 😆", yesBtn);
+                } else {
+                    // 5th attempt: Freeze YES button and allow clicking
+                    yesCompleted = true;
+                    yesUnlocked = true;
+                }
+            }
+        }
+
+        yesBtn.addEventListener("click", () => {
+            // Once unlocked (either by YES escaping 4 times, or NO escaping 4 times), show the final effect
+            if (yesUnlocked || yesCompleted) {
+                showFinalOutput();
+            }
+        });
+
+        // ==========================================
+        // NO BUTTON FIX (Distance Hover logic)
+        // ==========================================
+        function handleNoInteraction(eventClientX, eventClientY) {
+            if (noCompleted) return;
+            if (Date.now() - lastNoMoveTime < 350) return; // Prevent triggering while animating
+
+            const rect = noBtn.getBoundingClientRect();
+            const distanceX = Math.abs(eventClientX - (rect.left + rect.width / 2));
+            const distanceY = Math.abs(eventClientY - (rect.top + rect.height / 2));
+
+            // Hover detection threshold
+            if (distanceX < 80 && distanceY < 50) {
+                lastNoMoveTime = Date.now();
+                if (noCount < 4) {
+                    moveInsideScreen(noBtn, noThought);
+                    noCount++;
+
+                    if (noCount === 1) showThought(noThought, "Enduku no cheptunnav? 😒", noBtn);
+                    else if (noCount === 2) showThought(noThought, "Naku badha vastundi 😭", noBtn);
+                    else if (noCount === 3) showThought(noThought, "Drama queen ah nuvvu? 😂", noBtn);
+                    else if (noCount === 4) showThought(noThought, "Varshini pleaseeee ❤️", noBtn);
+                } else {
+                    // 5th attempt: Freeze NO button and unlock YES
+                    noCompleted = true;
+
+                    // Overlap effect: move both buttons to the same center coordinates
+                    const centerX = window.innerWidth / 2;
+                    const centerY = window.innerHeight * 0.65;
+
+                    noBtn.style.left = "50%";
+                    noBtn.style.top = "65%";
+                    // use translateX(-50%) so both sit exactly on top of one another
+                    noBtn.style.transform = "translateX(-50%) scale(0.9)";
+                    noBtn.style.zIndex = "10";
+
+                    yesBtn.style.left = "50%";
+                    yesBtn.style.top = "65%";
+                    yesBtn.style.transform = "translateX(-50%) scale(1.4)";
+                    yesBtn.style.zIndex = "100";
+
+                    // reposition thought text near the overlapped buttons
+                    noThought.style.left = "50%";
+                    noThought.style.top = "calc(65% + 60px)";
+                    noThought.style.transform = "translateX(-50%)";
+
+                    showThought(noThought, "Sare last chance 😤", noBtn);
+
+                    setTimeout(() => {
+                        yesThought.style.display = "none";
+                        noThought.style.display = "none";
+                    }, 1500);
+
+                    yesUnlocked = true; // 🔥 THIS IS IMPORTANT
+                }
+            }
+        }
+
+        // Trigger movement on desktop hover and mobile touch
+        document.addEventListener("mousemove", (e) => {
+            handleNoInteraction(e.clientX, e.clientY);
+            handleYesInteraction(e.clientX, e.clientY);
+        });
+        document.addEventListener("touchmove", (e) => {
+            handleNoInteraction(e.touches[0].clientX, e.touches[0].clientY);
+            handleYesInteraction(e.touches[0].clientX, e.touches[0].clientY);
+        });
+
+        // ==========================================
+        // FINAL GLORIOUS EFFECT
+        // ==========================================
+        function showFinalOutput() {
+            // Ensure this runs only once
+            if (document.body.classList.contains('zoom-effect')) return;
+
+            // Apply zoom
+            document.body.classList.add('zoom-effect');
+
+            // Hide buttons and interactions completely
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            if (yesThought) yesThought.style.display = 'none';
+            if (noThought) noThought.style.display = 'none';
+
+            // Change main text directly
+            const mainTitle = document.getElementById('mainTitle');
+            mainTitle.innerHTML = 'Konta lay ❤️';
+
+            // Play music
+            const bgMusic = document.getElementById('bgMusic');
+            bgMusic.volume = 0.4;
+            bgMusic.play().catch(e => console.log('Audio overlap err', e));
+
+            // Endless Confetti Stream
+            const duration = 15 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                // Left blast
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: {
+                        x: 0
+                    },
+                    colors: ['#ff9a9e', '#fecfef', '#ffffff', '#ff1493']
+                });
+                // Right blast
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: {
+                        x: 1
+                    },
+                    colors: ['#ff9a9e', '#fecfef', '#ffffff', '#ff1493']
+                });
+
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            // Burst of floating emojis from the bottom
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.innerText = '💖';
+                    h.style.position = 'fixed';
+                    h.style.left = Math.random() * 100 + 'vw';
+                    h.style.bottom = '-10vh';
+                    h.style.fontSize = Math.random() * 30 + 20 + 'px';
+                    h.style.transition = 'transform 3s ease-out, opacity 3s ease-out';
+                    h.style.zIndex = '999';
+                    h.style.pointerEvents = 'none';
+                    document.body.appendChild(h);
+
+                    setTimeout(() => {
+                        h.style.transform = `translateY(-120vh) rotate(${Math.random() * 360}deg)`;
+                        h.style.opacity = '0';
+                    }, 50);
+                }, i * 150);
+            }
+        }
+    </script>
+</body>
+
+</html>
